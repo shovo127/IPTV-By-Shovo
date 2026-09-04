@@ -54,11 +54,11 @@ jobs:
           git status
           git commit --allow-empty -m "[Bot] Update PLAYLISTS.md" -m "Committed by github-actions[bot] via update workflow run ${{ github.run_id }}." --no-verify
       - name: Push all changes to the repository
-        if: ${{ !env.ACT && github.ref == 'refs/heads/main' }}
+        if: ${{ !(vars.ACT || env.ACT) && github.ref == 'refs/heads/main' }}
         run: git push
       - name: Deploy public playlists to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
-        if: ${{ !env.ACT && github.ref == 'refs/heads/main' }}
+        if: ${{ !(vars.ACT || env.ACT) && github.ref == 'refs/heads/main' }}
         with:
           branch: gh-pages
           folder: .gh-pages
